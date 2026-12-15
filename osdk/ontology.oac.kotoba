@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8422
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.defenceprocurementlogistics.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8422")
+  (:iri-base "https://itonami.cloud/ns/defence-procurement-logistics#")
+
+  (class :defence-procurement-logistics/VendorRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:defence-procurement-logistics/DomainGovernedArtifact])
+    (:primary-key :defence-procurement-logistics/vendorId)
+    (:required [:defence-procurement-logistics/vendorId :defence-procurement-logistics/vendorName :defence-procurement-logistics/registrationDate :defence-procurement-logistics/verificationStatus :defence-procurement-logistics/riskTier :defence-procurement-logistics/activeFlag])
+    (:invariant "Every action targeting a domain object must pass through the governor gate; actions without a valid governor decision are rejected and logge")
+    (:meaning "governor"))
+
+  (class :defence-procurement-logistics/ProcurementRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:defence-procurement-logistics/DomainGovernedArtifact])
+    (:primary-key :defence-procurement-logistics/requestId)
+    (:required [:defence-procurement-logistics/requestId :defence-procurement-logistics/requestTitle :defence-procurement-logistics/budgetLineCode :defence-procurement-logistics/estimatedCost :defence-procurement-logistics/submissionDate :defence-procurement-logistics/approvalStatus :defence-procurement-logistics/vendorId])
+    (:invariant "The procurement actor may only execute administrative and logistical operations; weapons-system, operational-command, or targeting actions a")
+    (:meaning "actor"))
+
+  (class :defence-procurement-logistics/LogisticsCoordination
+    (:extends [:kotoba/Resource])
+    (:implements [:defence-procurement-logistics/DomainGovernedArtifact])
+    (:primary-key :defence-procurement-logistics/logisticsId)
+    (:required [:defence-procurement-logistics/logisticsId :defence-procurement-logistics/originFacility :defence-procurement-logistics/destinationFacility :defence-procurement-logistics/transportMode :defence-procurement-logistics/departureDate :defence-procurement-logistics/completedFlag :defence-procurement-logistics/requestId])
+    (:invariant "A vendor registration cannot transition to verified status until all due-diligence checks are completed and the risk tier is assigned.")
+    (:meaning "verification"))
+
+  (class :defence-procurement-logistics/EquipmentMaintenance
+    (:extends [:kotoba/Resource])
+    (:implements [:defence-procurement-logistics/DomainGovernedArtifact])
+    (:primary-key :defence-procurement-logistics/maintenanceId)
+    (:required [:defence-procurement-logistics/maintenanceId :defence-procurement-logistics/equipmentAssetId :defence-procurement-logistics/maintenanceType :defence-procurement-logistics/scheduledDate :defence-procurement-logistics/estimatedDurationHours :defence-procurement-logistics/completedFlag :defence-procurement-logistics/logisticsId])
+    (:invariant "The spent amount on any budget commitment must never exceed the committed amount; over-commitment triggers an automatic escalation to the go")
+    (:meaning "monitoring"))
+
+  (class :defence-procurement-logistics/BudgetCommitment
+    (:extends [:kotoba/Resource])
+    (:implements [:defence-procurement-logistics/DomainGovernedArtifact])
+    (:primary-key :defence-procurement-logistics/commitmentId)
+    (:required [:defence-procurement-logistics/commitmentId :defence-procurement-logistics/budgetLineCode :defence-procurement-logistics/committedAmount :defence-procurement-logistics/spentAmount :defence-procurement-logistics/fiscalYear :defence-procurement-logistics/activeFlag :defence-procurement-logistics/requestId])
+    (:invariant "Audit trail entries are append-only and immutable; no entry may be modified or deleted after creation, ensuring a complete and tamper-eviden")
+    (:meaning "compliance"))
+
+  (class :defence-procurement-logistics/AuditTrailEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:defence-procurement-logistics/DomainGovernedArtifact])
+    (:primary-key :defence-procurement-logistics/auditEntryId)
+    (:required [:defence-procurement-logistics/auditEntryId :defence-procurement-logistics/actorIdentity :defence-procurement-logistics/actionType :defence-procurement-logistics/timestamp :defence-procurement-logistics/governorDecision :defence-procurement-logistics/complianceFlag :defence-procurement-logistics/vendorId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit log entry recording actions taken by the governor-gated actor or human operators within the procurement system."))
+
+  (relation :defence-procurement-logistics/vendorProcurementRequests
+    (:from :defence-procurement-logistics/VendorRegistration)
+    (:to :defence-procurement-logistics/ProcurementRequest)
+    (:foreign-key :defence-procurement-logistics/vendorId))
+
+  (relation :defence-procurement-logistics/procurementLogisticsRecords
+    (:from :defence-procurement-logistics/ProcurementRequest)
+    (:to :defence-procurement-logistics/LogisticsCoordination)
+    (:foreign-key :defence-procurement-logistics/requestId))
+
+  (relation :defence-procurement-logistics/equipmentMaintenanceOrders
+    (:from :defence-procurement-logistics/LogisticsCoordination)
+    (:to :defence-procurement-logistics/EquipmentMaintenance)
+    (:foreign-key :defence-procurement-logistics/logisticsId))
+
+  (relation :defence-procurement-logistics/budgetCommitments
+    (:from :defence-procurement-logistics/ProcurementRequest)
+    (:to :defence-procurement-logistics/BudgetCommitment)
+    (:foreign-key :defence-procurement-logistics/requestId))
+
+  (relation :defence-procurement-logistics/auditTrailEntries
+    (:from :defence-procurement-logistics/VendorRegistration)
+    (:to :defence-procurement-logistics/AuditTrailEntry)
+    (:foreign-key :defence-procurement-logistics/vendorId))
+
+  (action :defence-procurement-logistics/register-vendor
+    (:target :defence-procurement-logistics/VendorRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new vendor registration record and initiates the due-diligence verification workflow."))
+
+  (action :defence-procurement-logistics/draft-procurement-request
+    (:target :defence-procurement-logistics/ProcurementRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new procurement request draft linked to a budget line and vendor, routed through the governor gate."))
+
+  (action :defence-procurement-logistics/schedule-equipment-maintenance
+    (:target :defence-procurement-logistics/EquipmentMaintenance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a maintenance work order for a defence equipment asset with a scheduled date and duration estimate."))
+
+  (action :defence-procurement-logistics/commit-budget-line
+    (:target :defence-procurement-logistics/BudgetCommitment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a financial commitment against a budget line for a procurement activity."))
+
+  (action :defence-procurement-logistics/log-audit-entry
+    (:target :defence-procurement-logistics/AuditTrailEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit trail entry recording an actor action and its governor decision outcome."))
+
+)
