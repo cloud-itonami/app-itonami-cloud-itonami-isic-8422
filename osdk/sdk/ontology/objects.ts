@@ -1,6 +1,6 @@
-export { AuditTrailEntry } from './objects/AuditTrailEntry.js';
-export { BudgetCommitment } from './objects/BudgetCommitment.js';
-export { EquipmentMaintenance } from './objects/EquipmentMaintenance.js';
-export { LogisticsCoordination } from './objects/LogisticsCoordination.js';
-export { ProcurementRequest } from './objects/ProcurementRequest.js';
-export { VendorRegistration } from './objects/VendorRegistration.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic8422ConceptNode } from './objects/Isic8422ConceptNode.js';
+export { Isic8422CrosswalkEdge } from './objects/Isic8422CrosswalkEdge.js';
+export { Isic8422Receipt } from './objects/Isic8422Receipt.js';
+export { Isic8422SchemeEntry } from './objects/Isic8422SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

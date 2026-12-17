@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-8422" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-842-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.defenceprocurementlogistics" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic8422" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic8422" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Defence Procurement & Logistics Administration" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 8422: administrative and logistical operations of a defence ministry's procurement and logistics office, covering vendor verification, procurement requests, equipment maintenan" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/defence-procurement-logistics-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-8422 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-8422: cloud-itonami-isic-8422" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic8422ToRepositoryAnchor",
+    "fromObject": "Isic8422SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic8422ToCanonicalParent",
+    "fromObject": "Isic8422SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-8422-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "VendorRegistration": "vendorId",
-  "ProcurementRequest": "requestId",
-  "LogisticsCoordination": "logisticsId",
-  "EquipmentMaintenance": "maintenanceId",
-  "BudgetCommitment": "commitmentId",
-  "AuditTrailEntry": "auditEntryId"
+  "Isic8422SchemeEntry": "schemeEntryId",
+  "Isic8422ConceptNode": "conceptNodeId",
+  "Isic8422CrosswalkEdge": "crosswalkEdgeId",
+  "Isic8422Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-vendor": {
-    "objectType": "VendorRegistration",
-    "primaryKey": "vendorId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic8422SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "draft-procurement-request": {
-    "objectType": "ProcurementRequest",
-    "primaryKey": "requestId"
+  "register-concept-node": {
+    "objectType": "Isic8422ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "schedule-equipment-maintenance": {
-    "objectType": "EquipmentMaintenance",
-    "primaryKey": "maintenanceId"
-  },
-  "commit-budget-line": {
-    "objectType": "BudgetCommitment",
-    "primaryKey": "commitmentId"
-  },
-  "log-audit-entry": {
-    "objectType": "AuditTrailEntry",
-    "primaryKey": "auditEntryId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic8422CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
