@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VendorRegistration } from './VendorRegistration.js';
-import type { LogisticsCoordination } from './LogisticsCoordination.js';
-import type { BudgetCommitment } from './BudgetCommitment.js';
+import type { Isic8422SchemeEntry } from './Isic8422SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProcurementRequest {
+export namespace Isic8422Receipt {
   export type PropertyKeys =
-    | 'approvalStatus'
-    | 'budgetLineCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'estimatedCost'
     | 'executionMode'
     | 'governanceStatus'
-    | 'requestId'
-    | 'requestTitle'
-    | 'submissionDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vendorId';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly budgetCommitments: BudgetCommitment.ObjectSet;
-    readonly logisticsRecords: LogisticsCoordination.ObjectSet;
-    readonly vendorRegistration: $SingleLinkAccessor<VendorRegistration>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8422SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvalStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BudgetLineCode'
-     */
-    readonly budgetLineCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,12 +58,6 @@ export namespace ProcurementRequest {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedCost'
-     */
-    readonly estimatedCost: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -85,21 +70,39 @@ export namespace ProcurementRequest {
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requestId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestTitle'
+     *   display name: 'ReceiptId'
      */
-    readonly requestTitle: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SubmissionDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly submissionDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,41 +118,41 @@ export namespace ProcurementRequest {
     /**
      *   property status: active
      *
-     *   display name: 'VendorId'
+     *   display name: 'VerifiedAt'
      */
-    readonly vendorId: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProcurementRequest, ProcurementRequest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8422Receipt, Isic8422Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementRequest.Props = keyof ProcurementRequest.Props,
-  > = $Osdk.Instance<ProcurementRequest, OPTIONS, K>;
+    K extends keyof Isic8422Receipt.Props = keyof Isic8422Receipt.Props,
+  > = $Osdk.Instance<Isic8422Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementRequest.Props = keyof ProcurementRequest.Props,
+    K extends keyof Isic8422Receipt.Props = keyof Isic8422Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProcurementRequest extends $ObjectTypeDefinition {
+export interface Isic8422Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProcurementRequest';
-  primaryKeyApiName: 'requestId';
+  apiName: 'Isic8422Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProcurementRequest.ObjectSet;
-    props: ProcurementRequest.Props;
-    linksType: ProcurementRequest.Links;
-    strictProps: ProcurementRequest.StrictProps;
-    requiredProps: 'requestId';
-    apiName: 'ProcurementRequest';
-    description: 'An intake record for a procurement request drafted by the document-handling robot and reviewed by the governor-gated actor.';
-    displayName: 'Procurement Request';
+    objectSet: Isic8422Receipt.ObjectSet;
+    props: Isic8422Receipt.Props;
+    linksType: Isic8422Receipt.Links;
+    strictProps: Isic8422Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8422Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8422.';
+    displayName: 'ISIC-8422 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,32 +160,24 @@ export interface ProcurementRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      budgetCommitments: $ObjectMetadata.Link<BudgetCommitment, true>;
-      logisticsRecords: $ObjectMetadata.Link<LogisticsCoordination, true>;
-      vendorRegistration: $ObjectMetadata.Link<VendorRegistration, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic8422SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'requestId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      approvalStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BudgetLineCode'
-       */
-      budgetLineCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,12 +193,6 @@ export interface ProcurementRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedCost'
-       */
-      estimatedCost: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,21 +205,39 @@ export interface ProcurementRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'OntologyVerificationState'
        */
-      requestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestTitle'
+       *   display name: 'ReceiptId'
        */
-      requestTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmissionDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      submissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,25 +253,25 @@ export interface ProcurementRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VendorId'
+       *   display name: 'VerifiedAt'
        */
-      vendorId: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProcurementRequest';
+    rid: 'ri.Isic8422Receipt';
     status: 'ACTIVE';
-    titleProperty: 'requestId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProcurementRequest = {
+export const Isic8422Receipt = {
   type: 'object',
-  apiName: 'ProcurementRequest',
+  apiName: 'Isic8422Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'requestId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProcurementRequest',
+    rid: 'ri.Isic8422Receipt',
   },
-} satisfies ProcurementRequest & { internalDoNotUseMetadata: { rid: string } } as ProcurementRequest;
+} satisfies Isic8422Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8422Receipt;
